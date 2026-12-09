@@ -399,3 +399,15 @@ cs.onchange=calc;cr.oninput=calc;calc();
 </script>
 </body>
 </html>
+fetch('/api/public-data').then(r=>r.json()).then(d=>{
+  if(d.payouts&&d.payouts.length){
+    document.querySelector('.pay tbody').innerHTML=d.payouts.map(p=>
+      '<tr><td>'+p.trader+'</td><td>'+p.account_size+'</td><td>'+p.method+'</td><td>'+p.payout_date+'</td><td class="amt">'+p.amount+'</td></tr>'
+    ).join('');
+  }
+  if(d.reviews&&d.reviews.length){
+    document.querySelector('.quotes').innerHTML=d.reviews.map(r=>
+      '<figure><blockquote>'+r.quote+'</blockquote><figcaption>'+r.author+'<span>'+r.role+'</span></figcaption></figure>'
+    ).join('');
+  }
+}).catch(()=>{});
