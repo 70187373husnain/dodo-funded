@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Dodo Funded is a proprietary trading firm. Pass a one-step challenge, trade up to \$200,000 of firm capital and keep up to 90% of your profits.">
+<meta name="description" content="Dodo Funded is a proprietary trading firm. Pass a one-step challenge, trade up to $200,000 of firm capital and keep up to 90% of your profits.">
 <meta property="og:title" content="Dodo Funded – Trade our capital, keep your profits">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%2790%27 font-size=%2790%27%3E🦤%3C/text%3E%3C/svg%3E">
 <title>Dodo Funded – Trade our capital, keep your profits</title>
@@ -35,4 +35,367 @@ nav ul a:hover{text-decoration:underline}
 h1{font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.02;letter-spacing:-.035em;font-weight:900}
 .hero p.lead{margin:22px 0 30px;font-size:1.15rem;color:var(--steel);max-width:46ch}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
-.chart{background:var(--card);border:1px solid var(--line);
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 10px}
+.chart-top{display:flex;justify-content:space-between;font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:600;font-size:.9rem;color:var(--steel);margin-bottom:6px}
+.chart-top b{color:var(--win)}
+.chart svg{width:100%;height:auto;display:block}
+.curve{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3s .3s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dot{opacity:0;animation:pop .3s 3.1s forwards}
+@keyframes pop{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.curve{animation:none;stroke-dashoffset:0}.dot{animation:none;opacity:1}}
+.strip{border-block:1px solid var(--line);background:var(--card)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip div{padding:26px 20px;border-left:1px solid var(--line)}
+.strip div:first-child{border-left:0;padding-left:0}
+.strip strong{display:block;font-size:1.9rem;letter-spacing:-.03em;font-weight:900}
+.strip span{color:var(--steel);font-size:.95rem}
+section{padding:76px 0}
+h2{font-size:clamp(1.8rem,3.4vw,2.5rem);letter-spacing:-.03em;line-height:1.1;font-weight:900;margin-bottom:12px}
+.sub{color:var(--steel);max-width:56ch;margin-bottom:34px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{font:inherit;font-weight:700;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plan{display:grid;grid-template-columns:1fr 1.4fr;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.plan .price{background:var(--ink);color:#fff;padding:36px}
+.plan .price small{color:#A9B6C7}
+.plan .price .big{display:block;font-size:3.2rem;font-weight:900;letter-spacing:-.04em;line-height:1.1;margin:6px 0 4px}
+.plan .price .btn{margin-top:24px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:15px 28px;border-bottom:1px solid var(--line)}
+tr:last-child th,tr:last-child td{border-bottom:0}
+th{font-weight:500;color:var(--steel);width:55%}
+td{font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:600;font-size:1.05rem}
+td.win{color:var(--win)} td.loss{color:var(--loss)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;border-top:3px solid var(--ink)}
+.steps li{list-style:none;padding:22px 22px 0 0;counter-increment:s;position:relative}
+.steps li::before{content:counter(s);display:block;width:34px;height:34px;border-radius:50%;background:var(--signal);font-weight:900;text-align:center;line-height:34px;margin:-40px 0 14px;border:3px solid var(--paper)}
+.steps h3{font-size:1.15rem;margin-bottom:4px}
+.steps p{color:var(--steel);font-size:.96rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:'+';font-size:1.4rem;line-height:1}
+details[open] summary::after{content:'–'}
+details p{color:var(--steel);margin-top:10px}
+.rules li{list-style:none;padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.rules li::before{content:'✓';color:var(--win);font-weight:900}
+.signup{background:var(--ink);color:#fff;border-radius:12px;padding:52px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.signup p{color:#A9B6C7}
+form{display:grid;gap:12px}
+input,select{font:inherit;padding:13px 14px;border-radius:6px;border:1px solid #3A4C66;background:#1B2E49;color:#fff;width:100%}
+input::placeholder{color:#8393A9}
+#msg{min-height:1.4em;color:var(--signal);font-weight:500}
+footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--steel);font-size:.85rem}
+footer p{max-width:90ch;margin-top:10px}
+@media (max-width:860px){
+  .hero,.two,.plan,.signup{grid-template-columns:1fr}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(3){border-left:0;padding-left:0}
+  .steps{grid-template-columns:1fr 1fr;row-gap:44px}
+  nav ul{display:none}
+  .signup{padding:32px 24px}
+  th,td{padding:13px 18px}
+}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:40px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:34px;margin-top:40px;align-items:center}
+.calc label{display:block;font-weight:700;margin:0 0 6px}
+.calc select{background:var(--paper);color:var(--ink);border:1px solid var(--line);margin-bottom:22px}
+.calc input[type=range]{padding:0;accent-color:var(--signal);margin-bottom:6px}
+.calc .out{background:var(--paper);border-radius:8px;padding:26px}
+.calc .out strong{display:block;font-size:2.8rem;letter-spacing:-.04em;font-weight:900;color:var(--win);line-height:1.1}
+.calc .out small{color:var(--steel)}
+.cmp{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cmp th,.cmp td{padding:15px 22px;width:auto}
+.cmp thead th{background:var(--ink);color:#fff;font-weight:700}
+.cmp td.us{background:#FFF6E6;font-weight:700}
+.cmp td.no{color:var(--steel);font-family:inherit;font-weight:500}
+.scroll{overflow-x:auto}
+.pay{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pay td{font-family:inherit;font-weight:500}
+.pay td.amt{font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:600;color:var(--win)}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--steel);margin-left:8px;vertical-align:middle}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.quotes figure{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--signal);border-radius:8px;padding:24px}
+.quotes blockquote{margin-bottom:14px}
+.quotes figcaption{font-weight:700;font-size:.92rem}
+.quotes figcaption span{display:block;color:var(--steel);font-weight:400}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:8px}
+.trust h3{font-size:1.02rem;margin-bottom:4px}
+.trust p{color:var(--steel);font-size:.93rem}
+footer .cols{display:flex;gap:28px;flex-wrap:wrap;margin:14px 0}
+footer details{border:0;padding:6px 0}
+footer summary{display:inline-flex;font-weight:700;color:var(--ink)}
+footer summary::after{content:''}
+footer details p{max-width:80ch}
+@media (max-width:860px){.calc,.quotes,.trust{grid-template-columns:1fr}.calc{padding:24px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#">Dodo<span>Funded</span></a>
+      <ul>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#payouts">Payouts</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a class="btn" href="#start">Start challenge</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Pass one challenge. Trade up to $200,000 of our capital.</h1>
+    <p class="lead">Show us you can manage risk. When you do, we fund your account and you keep up to 90% of every profit you make.</p>
+    <div class="cta">
+      <a class="btn alt" href="#start">Start your challenge</a>
+      <a class="btn" href="#plans">See account sizes</a>
+    </div>
+  </div>
+  <div class="chart" aria-label="Example challenge equity curve">
+    <div class="chart-top"><span>Example challenge · $50,000 account</span><b>+8.4%</b></div>
+    <svg viewBox="0 0 440 280" role="img" aria-label="Equity curve rising above the 8% profit target while staying above the 10% max loss line">
+      <line x1="0" y1="70" x2="440" y2="70" stroke="#1F7A5C" stroke-dasharray="6 5"/>
+      <text x="6" y="62" font-size="12" fill="#1F7A5C" font-family="IBM Plex Sans Condensed">Profit target +8%</text>
+      <line x1="0" y1="180" x2="440" y2="180" stroke="#CBD3DD"/>
+      <text x="6" y="172" font-size="12" fill="#5B6B80" font-family="IBM Plex Sans Condensed">Starting balance</text>
+      <line x1="0" y1="250" x2="440" y2="250" stroke="#B5412F" stroke-dasharray="6 5"/>
+      <text x="6" y="242" font-size="12" fill="#B5412F" font-family="IBM Plex Sans Condensed">Max loss −10%</text>
+      <polyline class="curve" fill="none" stroke="#13233A" stroke-width="3" stroke-linejoin="round"
+        points="0,180 30,172 55,188 85,168 110,176 140,150 165,158 195,132 220,142 250,116 280,124 310,96 340,104 370,78 400,66 430,62"/>
+      <circle class="dot" cx="430" cy="62" r="7" fill="#E8A33D" stroke="#13233A" stroke-width="2"/>
+    </svg>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="wrap">
+    <div><strong>90%</strong><span>Maximum profit split</span></div>
+    <div><strong>1 step</strong><span>Single-phase challenge</span></div>
+    <div><strong>24 hrs</strong><span>Payout processing target</span></div>
+    <div><strong>No limit</strong><span>On time to pass</span></div>
+  </div>
+</div>
+
+<section id="plans">
+  <div class="wrap">
+    <h2>Choose your account size</h2>
+    <p class="sub">One-time challenge fee, refunded with your first payout. Prices and rules below are examples – edit them to match your firm.</p>
+    <div class="tabs" role="tablist" aria-label="Account size"></div>
+    <div class="plan" id="plan"></div>
+    <div class="calc">
+      <div>
+        <h2 style="font-size:1.6rem">Estimate your payout</h2>
+        <p class="sub" style="margin-bottom:22px">Pick a funded account size and a monthly return. This is an illustration, not a promise of results.</p>
+        <label for="cs">Funded account</label>
+        <select id="cs"></select>
+        <label for="cr">Monthly return: <span id="crv">5</span>%</label>
+        <input type="range" id="cr" min="1" max="15" step="1" value="5" aria-label="Monthly return percent">
+      </div>
+      <div class="out" aria-live="polite">
+        <small>Your share of profit each month</small>
+        <strong id="cout">$0</strong>
+        <small id="cdet"></small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" style="padding-top:20px">
+  <div class="wrap">
+    <h2>From challenge to payout</h2>
+    <p class="sub">Four stages, in order.</p>
+    <ol class="steps">
+      <li><h3>Take the challenge</h3><p>Pick a size, pay the fee and trade to the profit target.</p></li>
+      <li><h3>Stay inside the limits</h3><p>Keep daily and overall loss below the set limits.</p></li>
+      <li><h3>Get funded</h3><p>Pass and we open your funded account within a day.</p></li>
+      <li><h3>Withdraw profits</h3><p>Request a payout every 14 days. You keep up to 90%.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="why" style="padding-top:20px">
+  <div class="wrap">
+    <h2>How we compare</h2>
+    <p class="sub">The rules traders ask about most, side by side. Update the right-hand column to match what typical firms offer when you publish.</p>
+    <div class="scroll"><table class="cmp">
+      <thead><tr><th>What you get</th><th>Dodo Funded</th><th>Typical firm</th></tr></thead>
+      <tbody>
+        <tr><th>Challenge phases</th><td class="us">1 phase</td><td class="no">2 phases</td></tr>
+        <tr><th>Time limit to pass</th><td class="us">None</td><td class="no">30 + 60 days</td></tr>
+        <tr><th>Max profit split</th><td class="us">Up to 90%</td><td class="no">70–80%</td></tr>
+        <tr><th>Fee refund</th><td class="us">With first payout</td><td class="no">Sometimes</td></tr>
+        <tr><th>Payout frequency</th><td class="us">Every 14 days</td><td class="no">Monthly</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="payouts" style="padding-top:20px">
+  <div class="wrap">
+    <h2>Recent payouts<span class="tag">Sample data</span></h2>
+    <p class="sub">Replace these rows with real, verifiable payouts. Traders trust proof more than promises.</p>
+    <div class="scroll"><table class="pay">
+      <thead><tr><th>Trader</th><th>Account</th><th>Method</th><th>Date</th><th>Amount</th></tr></thead>
+      <tbody>
+        <tr><td>A. Khan</td><td>$100,000</td><td>Bank transfer</td><td>5 Dec 2026</td><td class="amt">$6,420</td></tr>
+        <tr><td>M. Rossi</td><td>$50,000</td><td>USDT</td><td>3 Dec 2026</td><td class="amt">$2,980</td></tr>
+        <tr><td>S. Ali</td><td>$25,000</td><td>Bank transfer</td><td>2 Dec 2026</td><td class="amt">$1,150</td></tr>
+        <tr><td>J. Park</td><td>$200,000</td><td>USDT</td><td>30 Nov 2026</td><td class="amt">$11,300</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:20px">
+  <div class="wrap">
+    <h2>What traders say<span class="tag">Sample data</span></h2>
+    <p class="sub">Placeholder reviews. Use real quotes with permission, and link to your Trustpilot page.</p>
+    <div class="quotes">
+      <figure><blockquote>The single phase and no time limit let me trade my own plan without rushing.</blockquote><figcaption>Ahmed R.<span>$50,000 funded trader</span></figcaption></figure>
+      <figure><blockquote>My first payout arrived the next day, and the challenge fee came back with it.</blockquote><figcaption>Sara T.<span>$25,000 funded trader</span></figcaption></figure>
+      <figure><blockquote>The rules are written clearly, so I always knew exactly where my loss limits were.</blockquote><figcaption>Daniel K.<span>$100,000 funded trader</span></figcaption></figure>
+    </div>
+    <div class="trust" style="margin-top:44px">
+      <div><h3>Clear rules</h3><p>Every limit is shown in dollars, not just percentages.</p></div>
+      <div><h3>Fast support</h3><p>Live chat and email, replies within a few hours.</p></div>
+      <div><h3>Verified payouts</h3><p>Every payout is recorded and can be checked.</p></div>
+      <div><h3>Real-time dashboard</h3><p>Track balance, drawdown and targets as you trade.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap two">
+    <div>
+      <h2>Trading rules</h2>
+      <p class="sub">Simple and the same on every account.</p>
+      <ul class="rules">
+        <li>Trade forex, indices, metals and crypto</li>
+        <li>Expert advisors and automation allowed</li>
+        <li>Hold trades over the weekend</li>
+        <li>News trading allowed on funded accounts</li>
+        <li>No martingale or tick scalping</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Questions</h2>
+      <details><summary>Is the capital real money?</summary><p>Replace this answer with how your firm funds accounts. Be exact – traders read this carefully.</p></details>
+      <details><summary>What happens if I breach a limit?</summary><p>The account closes. You can start a new challenge at any time.</p></details>
+      <details><summary>How do payouts work?</summary><p>Request a withdrawal from your dashboard. Payouts go by bank transfer or crypto.</p></details>
+      <details><summary>Can I run more than one account?</summary><p>Yes. Each account has its own challenge and its own rules.</p></details>
+      <details><summary>Which platforms can I trade on?</summary><p>List your supported platforms here, for example MetaTrader 5 or cTrader.</p></details>
+      <details><summary>Is the challenge fee refundable?</summary><p>Yes. The fee is returned with your first payout from a funded account.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="start" style="padding-top:20px">
+  <div class="wrap">
+    <div class="signup">
+      <div>
+        <h2>Start your challenge</h2>
+        <p>Create your account and pick a size. You can change plans before you pay.</p>
+      </div>
+      <form id="form" novalidate>
+        <input type="text" id="name" placeholder="Full name" aria-label="Full name" required>
+        <input type="email" id="email" placeholder="Email address" aria-label="Email address" required>
+        <select id="size" aria-label="Account size"></select>
+        <button class="btn alt" type="submit">Create account</button>
+        <div id="msg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Dodo Funded</strong>
+    <div class="cols">
+      <details><summary>Terms of service</summary><p>Add your full Terms of Service here: account rules, prohibited strategies, payout conditions and how breaches are handled. Have a lawyer review it before launch.</p></details>
+      <details><summary>Privacy policy</summary><p>Add your Privacy Policy here: what personal data you collect, why, how long you keep it and how traders can request deletion.</p></details>
+      <details><summary>Contact</summary><p>support@your-domain.com · Add your company name, registration number and registered address here.</p></details>
+    </div>
+    <p>Risk disclosure: Trading leveraged products carries a high level of risk and may not suit everyone. Challenge accounts are evaluation accounts and trading is not guaranteed to be profitable. Past performance does not guarantee future results. This page is a template – replace the content with your firm's real terms and legal details.</p>
+  </div>
+</footer>
+
+<script>
+const plans=[
+ {size:10000,fee:89,target:'8% · $800',daily:'4% · $400',max:'8% · $800',split:'80%'},
+ {size:25000,fee:199,target:'8% · $2,000',daily:'4% · $1,000',max:'10% · $2,500',split:'80%'},
+ {size:50000,fee:329,target:'8% · $4,000',daily:'5% · $2,500',max:'10% · $5,000',split:'85%'},
+ {size:100000,fee:549,target:'8% · $8,000',daily:'5% · $5,000',max:'10% · $10,000',split:'90%'},
+ {size:200000,fee:999,target:'8% · $16,000',daily:'5% · $10,000',max:'10% · $20,000',split:'90%'}
+];
+const fmt=n=>'$'+n.toLocaleString('en-US');
+const tabs=document.querySelector('.tabs'),box=document.getElementById('plan'),sel=document.getElementById('size');
+plans.forEach((p,i)=>{
+  const b=document.createElement('button');
+  b.type='button';b.role='tab';b.textContent=fmt(p.size);
+  b.onclick=()=>show(i);tabs.appendChild(b);
+  const o=document.createElement('option');o.value=p.size;o.textContent=fmt(p.size)+' account – '+fmt(p.fee)+' fee';sel.appendChild(o);
+});
+function show(i){
+  const p=plans[i];
+  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  box.innerHTML=
+   '<div class="price"><small>Challenge fee</small><span class="big">'+fmt(p.fee)+'</span><small>Refunded with first payout</small><br><a class="btn alt" href="#start">Start '+fmt(p.size)+' challenge</a></div>'+
+   '<table><tr><th>Account size</th><td>'+fmt(p.size)+'</td></tr>'+
+   '<tr><th>Profit target</th><td class="win">'+p.target+'</td></tr>'+
+   '<tr><th>Max daily loss</th><td class="loss">'+p.daily+'</td></tr>'+
+   '<tr><th>Max overall loss</th><td class="loss">'+p.max+'</td></tr>'+
+   '<tr><th>Profit split</th><td>Up to '+p.split+'</td></tr>'+
+   '<tr><th>Minimum trading days</th><td>4 days</td></tr></table>';
+  sel.selectedIndex=i;
+}
+show(2);
+
+document.getElementById('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const n = document.getElementById('name').value.trim();
+  const m = document.getElementById('email').value.trim();
+  const size = +sel.value;
+  const msg = document.getElementById('msg');
+  if (!n || !/^\S+@\S+\.\S+$/.test(m)) {
+    msg.textContent = 'Enter your name and a valid email address.';
+    return;
+  }
+  msg.textContent = 'Saving your request...';
+  try {
+    const res = await fetch('/api/signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: n, email: m, size })
+    });
+    if (res.ok) {
+      msg.textContent = 'Thanks ' + n.split(' ')[0] + '! Your request for ' + fmt(size) + ' is saved in our database.';
+      e.target.reset();
+    } else {
+      msg.textContent = 'Something went wrong. Please try again.';
+    }
+  } catch (err) {
+    msg.textContent = 'Network error. Could not connect to server.';
+  }
+});
+
+const cs=document.getElementById('cs'),cr=document.getElementById('cr');
+plans.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=fmt(p.size)+' account';cs.appendChild(o)});
+cs.value=2;
+function calc(){
+  const p=plans[+cs.value],r=+cr.value,sp=parseInt(p.split)/100,profit=p.size*r/100;
+  document.getElementById('crv').textContent=r;
+  document.getElementById('cout').textContent=fmt(Math.round(profit*sp));
+  document.getElementById('cdet').textContent=fmt(Math.round(profit))+' profit × '+p.split+' split';
+}
+cs.onchange=calc;cr.oninput=calc;calc();
+</script>
+</body>
+</html>
